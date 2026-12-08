@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แดชบอร์ดสรุปการอภิปรายไม่ไว้วางใจ 3 ประเด็นสำคัญ</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #ea580c;
+      --primary-light: #fff7ed;
+      --primary-dark: #c2410c;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", "Sarabun", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 36px 24px 48px;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background-color: rgba(234, 88, 12, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 800px;
+    }
+
+    /* Search & Filter Bar */
+    .controls-wrapper {
+      margin-top: -28px;
+      margin-bottom: 28px;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-card.rose { border-top-color: var(--rose); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Charts & Comparison Visuals */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .chart-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .chart-card p.desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .bar-group {
+      margin-bottom: 16px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stacked-bar {
+      height: 28px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .bar-gov {
+      background: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+
+    .bar-priv {
+      background: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .psc-row {
+      margin-bottom: 14px;
+    }
+
+    .psc-bar-bg {
+      height: 24px;
+      background: var(--surface-alt);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .psc-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Topic Detail Cards */
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topic-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fafafa;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tag-duty { background: var(--blue-light); color: var(--blue); }
+    .tag-land { background: var(--amber-light); color: var(--amber); }
+    .tag-motogp { background: var(--rose-light); color: var(--rose); }
+
+    .topic-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .speaker-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .speaker-badge strong {
+      color: var(--text);
+      display: block;
+    }
+
+    .topic-body {
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-block h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+
+    .info-block ul {
+      list-style: none;
+    }
+
+    .info-block li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .info-block li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .highlight-num {
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    /* Timeline Table */
+    .table-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--text-muted);
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.45rem; }
+      .kpi-value { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-badge">รายงานวิเคราะห์ข้อมูลการอภิปรายไม่ไว้วางใจ</div>
+      <h1>แดชบอร์ดสรุป 3 ประเด็นสำคัญ: งบประมาณ สัมปทาน และที่ดินพิพาท</h1>
+      <p>สังเคราะห์ข้อมูลตัวเลข ไทม์ไลน์ และข้อกล่าวหาเชิงโครงสร้างจากการอภิปรายของ สส. พรรคประชาชน ทั้ง 3 ช่วงเวลา พร้อมระบบค้นหาและตัวกรองข้อมูล</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search & Filter Controls -->
+    <section class="controls-wrapper">
+      <div class="controls-card">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="searchInput" placeholder="ค้นหาคำสำคัญ เช่น คิงเพาเวอร์, PSC, เขากระโดง, 30/2, โมโตจีพี, 80,000..." />
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-filter="all">ทั้งหมด (3 ประเด็น)</button>
+          <button class="tab-btn" data-filter="duty">1. ดิวตี้ฟรี &amp; ค่า PSC</button>
+          <button class="tab-btn" data-filter="land">2. ที่ดินเขากระโดง</button>
+          <button class="tab-btn" data-filter="motogp">3. งบประมาณ MotoGP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card blue" data-category="duty">
+        <div class="kpi-label">รายได้ ทอท. ที่หายไป (ดิวตี้ฟรี)</div>
+        <div class="kpi-value">&gt; 80,000 ลบ.</div>
+        <div class="kpi-sub">รวมยอดลดก่อนหน้า 36,000 ลบ. เป็น ~120,000 ลบ. (แก้สัญญา 12 ครั้ง)</div>
+      </div>
+      <div class="kpi-card" data-category="duty">
+        <div class="kpi-label">ขึ้นค่าบริการผู้โดยสาร (PSC)</div>
+        <div class="kpi-value">+390 บ./คน</div>
+        <div class="kpi-sub">ปรับจาก 730 เป็น 1,120 บ. คาดเก็บเพิ่ม &gt;60,000 ลบ. ใน 4 ปี</div>
+      </div>
+      <div class="kpi-card amber" data-category="land">
+        <div class="kpi-label">ที่ดินพิพาทเขากระโดง (รฟท.)</div>
+        <div class="kpi-value">&gt; 5,000 ไร่</div>
+        <div class="kpi-sub">บ้านเลขที่ 30/2 (~37 ไร่) และทางเข้าสนามช้างฯ (~8 ไร่) ทับที่ รฟท.</div>
+      </div>
+      <div class="kpi-card rose" data-category="motogp">
+        <div class="kpi-label">งบรัฐต่อสัญญา MotoGP ใหม่</div>
+        <div class="kpi-value">~4,000 ลบ.</div>
+        <div class="kpi-sub">รัฐแบกรับ 85% ของงบรวม 4,700 ลบ. (ปี 2570–2574)</div>
+      </div>
+    </section>
+
+    <!-- Visual Charts Section -->
+    <section class="charts-grid" id="chartsSection">
+      <!-- MotoGP Stacked Bar Chart -->
+      <div class="chart-card" data-category="motogp">
+        <h3>สัดส่วนภาระงบประมาณ MotoGP ทั้ง 3 สัญญา</h3>
+        <p class="desc">เปรียบเทียบสัดส่วนเงินอุดหนุนจากภาครัฐ เทียบกับภาคเอกชน (ล้านบาท)</p>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>สัญญา 1 (ปี 2561–2563) • รวม 1,122 ลบ.</span>
+            <span>รัฐ 27%</span>
+          </div>
+          <div class="stacked-bar">
+            <div class="bar-gov" style="width: 27%;">300 ลบ.</div>
+            <div class="bar-priv" style="width: 73%;">เอกชน 822 ลบ. (73%)</div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>สัญญา 2 (ปี 2564–2569) • รวม 3,248 ลบ.</span>
+            <span>รัฐ 28%</span>
+          </div>
+          <div class="stacked-bar">
+            <div class="bar-gov" style="width: 28%;">900 ลบ.</div>
+            <div class="bar-priv" style="width: 72%;">เอกชน 2,348 ลบ. (72%)</div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span>สัญญา 3 (ปี 2570–2574) • รวม 4,700 ลบ.</span>
+            <span style="color: var(--rose);">รัฐ 85%</span>
+          </div>
+          <div class="stacked-bar">
+            <div class="bar-gov" style="width: 85%;">รัฐ ~4,000 ลบ. (85%)</div>
+            <div class="bar-priv" style="width: 15%;">700 ลบ.</div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot" style="background: var(--rose);"></i> งบประมาณภาครัฐ</span>
+          <span><i class="dot" style="background: #64748b;"></i> เอกชนสนับสนุน</span>
+        </div>
+      </div>
+
+      <!-- PSC Comparison Chart -->
+      <div class="chart-card" data-category="duty">
+        <h3>เปรียบเทียบอัตราค่าบริการผู้โดยสารขาออก (PSC)</h3>
+        <p class="desc">อัตราต่อผู้โดยสารระหว่างประเทศ 1 คน (บาท/คน) มีผล 20 มิ.ย.</p>
+
+        <div class="psc-row">
+          <div class="bar-header">
+            <span>อัตราเดิม</span>
+            <span>730 บาท</span>
+          </div>
+          <div class="psc-bar-bg">
+            <div class="psc-bar-fill" style="width: 65%; background: #64748b;">730 บ.</div>
+          </div>
+        </div>
+
+        <div class="psc-row">
+          <div class="bar-header">
+            <span>อัตราที่ กพท. เสนอ</span>
+            <span>930 บาท (+200)</span>
+          </div>
+          <div class="psc-bar-bg">
+            <div class="psc-bar-fill" style="width: 83%; background: var(--blue);">930 บ.</div>
+          </div>
+        </div>
+
+        <div class="psc-row">
+          <div class="bar-header">
+            <span>อัตราที่ ทอท. คำนวณ</span>
+            <span>1,073 บาท (+343)</span>
+          </div>
+          <div class="psc-bar-bg">
+            <div class="psc-bar-fill" style="width: 95%; background: var(--amber);">1,073 บ.</div>
+          </div>
+        </div>
+
+        <div class="psc-row">
+          <div class="bar-header">
+            <span>อัตราที่อนุมัติจริง</span>
+            <span style="color: var(--rose);">1,120 บาท (+390)</span>
+          </div>
+          <div class="psc-bar-bg">
+            <div class="psc-bar-fill" style="width: 100%; background: var(--rose);">1,120 บ. (สูงสุด)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <strong>ไม่พบข้อมูลที่ตรงกับคำค้นหา</strong>
+      <p>กรุณาลองใช้คำค้นหาอื่น หรือกดปุ่ม "ทั้งหมด (3 ประเด็น)" เพื่อแสดงข้อมูลทั้งหมด</p>
+    </div>
+
+    <!-- Detailed Topic Cards -->
+    <h2 class="section-title">&#128203; เจาะลึกรายละเอียดแต่ละประเด็นอภิปราย</h2>
+    <section class="topics-list" id="topicsList">
+
+      <!-- Topic 1 -->
+      <article class="topic-card searchable-item" data-category="duty">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag tag-duty">ประเด็นที่ 1 • สัมปทานสนามบิน &amp; ค่าธรรมเนียมผู้โดยสาร</span>
+            <h3 class="topic-title">การแก้สัญญาดิวตี้ฟรีคิงเพาเวอร์ 12 ครั้ง และการปรับขึ้นค่า PSC</h3>
+          </div>
+          <div class="speaker-badge">
+            <strong>ผู้อภิปราย: ศิริกัญญา ตันสกุล</strong>
+            เวลา 08.00–08.52 น. | ผู้ถูกพาดพิง: อนุทิน, ปกรณ์, เอกนิติ, พิพัฒน์
+          </div>
+        </div>
+        <div class="topic-body">
+          <div class="info-block">
+            <h4>สาระสำคัญและมูลค่าความเสียหาย</h4>
+            <ul>
+              <li>แก้ไขสัญญาสัมปทานดิวตี้ฟรีและพื้นที่เชิงพาณิชย์กับกลุ่มคิงเพาเวอร์ <span class="highlight-num">4 สัญญา</span> (สุวรรณภูมิ, ภูมิภาค, พื้นที่เชิงพาณิชย์สุวรรณภูมิ, ดอนเมือง) รวมแก้สัญญา/ช่วยเหลือไม่น้อยกว่า <span class="highlight-num">12 ครั้ง</span> และขยายสัญญา 4 ปี ถึงปี 2578</li>
+              <li>ค่าตอบแทนขั้นต่ำเดิมปีละ <span class="highlight-num">24,800 ล้านบาท</span> ลดเหลือประมาณ <span class="highlight-num">11,700 ล้านบาท</span> ในปีแรก (ลดลงกว่า 13,000 ลบ./ปี)</li>
+              <li>ทอท. สูญเสียรายได้จากการแก้สัญญารอบใหม่กว่า <span class="highlight-num">80,000 ล้านบาท</span> (หากรวมที่ลดก่อนหน้า 36,000 ลบ. จะรวมเป็น <span class="highlight-num">117,000–120,000 ล้านบาท</span>)</li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h4>การผลักภาระสู่ผู้โดยสาร &amp; ข้อบกพร่องเชิงกระบวนการ</h4>
+            <ul>
+              <li>อนุมัติขึ้นค่าบริการผู้โดยสารขาออกระหว่างประเทศ (PSC) จาก 730 บาท เป็น <span class="highlight-num">1,120 บาท</span> (เพิ่ม 390 บ./คน) คาดเก็บเงินเพิ่มได้กว่า <span class="highlight-num">60,000 ล้านบาท</span> ใน 4 ปี</li>
+              <li>ปีงบฯ 2570 รายได้ PSC เพิ่มขึ้น 13,572 ลบ. ใกล้เคียงกับรายได้คิงเพาเวอร์ที่หายไป 12,400 ลบ.</li>
+              <li>บอร์ด ทอท. อนุมัติแก้สัญญาวันที่ 2 ธ.ค. 2568 (10 วันก่อนยุบสภา) ทั้งที่ ป.ป.ช. ส่งหนังสือเตือน ครม. ตั้งแต่ พ.ย. 2568 และรายงานผลศึกษาของ ก.คลัง ล่าช้ากว่ากำหนด 30 วัน เป็นกว่า 6 เดือน</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Topic 2 -->
+      <article class="topic-card searchable-item" data-category="land">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag tag-land">ประเด็นที่ 2 • ข้อพิพาทที่ดินรัฐ &amp; ผลประโยชน์ทับซ้อน</span>
+            <h3 class="topic-title">ที่ดินพิพาทเขากระโดง ทะเบียนบ้านเลขที่ 30/2 และการกำกับกรมที่ดิน</h3>
+          </div>
+          <div class="speaker-badge">
+            <strong>ผู้อภิปราย: เอกศักดิ์ หอมชื่น</strong>
+            เวลา 08.53–09.49 น. | ผู้ถูกพาดพิง: อนุทิน ชาญวีรกูล (นายกฯ / รมว.มหาดไทย)
+          </div>
+        </div>
+        <div class="topic-body">
+          <div class="info-block">
+            <h4>จุดเชื่อมโยงและข้อกล่าวหาผลประโยชน์ทับซ้อน</h4>
+            <ul>
+              <li>นายอนุทินมีชื่ออยู่ในทะเบียนบ้านเลขที่ <span class="highlight-num">30/2 หมู่ 4 ต.อีสาน อ.เมือง จ.บุรีรัมย์</span> (เนื้อที่ ~37 ไร่) ซึ่งเป็นบ้านพักของนายเนวิน–นางกรุณา ชิดชอบ และเป็นที่ตั้งบริษัทในเครือชิดชอบ บนที่ดินพิพาทกับการรถไฟฯ (รฟท.)</li>
+              <li>ป.ป.ช. เคยมีมติปี 2554 ว่าโฉนดเลขที่ <span class="highlight-num">8564</span> (นางกรุณา) และ <span class="highlight-num">3466</span> (นายชัย ชิดชอบ) ออกโดยมิชอบทับที่ รฟท.</li>
+              <li>วันที่ 10 ต.ค. 2568 รฟท. ยื่นฟ้องขับไล่ เพิกถอนโฉนด และเรียกค่าเสียหาย แต่นายอนุทินในฐานะ รมว.มหาดไทย กลับชี้นำว่าคำพิพากษาผูกพันเฉพาะคู่ความ 35 ราย</li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h4>พื้นที่ธุรกิจที่ถูกกล่าวหาว่ารุกล้ำ &amp; การเปลี่ยนตัวอธิบดี</h4>
+            <ul>
+              <li><strong>สนามฟุตบอลช้างอารีน่า:</strong> ทับที่ดิน รฟท. และทางสาธารณะ</li>
+              <li><strong>สนามบุรีรัมย์ศิลาชัย โกคาร์ท:</strong> โฉนด 8564 ทับที่ รฟท. และถมลำรางสาธารณะ</li>
+              <li><strong>สนามช้าง อินเตอร์เนชั่นแนล เซอร์กิต:</strong> ทางเข้าด้านตะวันออก (~8 ไร่) ทับที่ รฟท. และทิศใต้ทับลำรางสาธารณะ ดูแลโดย บ.บุรีรัมย์ ยูไนเต็ดฯ</li>
+              <li>มีการเปลี่ยนตัวอธิบดีกรมที่ดินหลายครั้ง (ชยาวุธ จันทร ลาออก, พรพจน์ เพ็ญพาส วินิจฉัยไม่เพิกถอนตาม ม.61, ขจรเกียรติ รักพานิชมณี ป่วยจนพ้นวาระโดยไม่มีการเพิกถอน)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Topic 3 -->
+      <article class="topic-card searchable-item" data-category="motogp">
+        <div class="topic-header">
+          <div>
+            <span class="topic-tag tag-motogp">ประเด็นที่ 3 • การจัดสรรงบประมาณกีฬา &amp; ธรรมาภิบาล</span>
+            <h3 class="topic-title">การอนุมัติงบต่อสัญญาโมโตจีพี (MotoGP) เกือบ 4,000 ล้านบาท ใน 58 วัน</h3>
+          </div>
+          <div class="speaker-badge">
+            <strong>ผู้อภิปราย: ชลณัฏฐ์ โกยกุล</strong>
+            เวลา 09.49–10.42 น. | ผู้ถูกพาดพิง: อนุทิน ชาญวีรกูล (นายกรัฐมนตรี)
+          </div>
+        </div>
+        <div class="topic-body">
+          <div class="info-block">
+            <h4>ภาระงบประมาณที่พุ่งสูงและสถานะทางการเงิน</h4>
+            <ul>
+              <li>อนุมัติงบประมาณเกือบ <span class="highlight-num">4,000 ล้านบาท</span> (85% ของงบรวม 4,700 ลบ.) ภายใน <span class="highlight-num">58 วัน</span> หลังรับตำแหน่งนายกฯ เพื่อต่อสัญญาจัดแข่งปี 2570–2574 ที่สนามช้างฯ จ.บุรีรัมย์ (ค่าลิขสิทธิ์ 3,000 ลบ. + ค่าจัดงาน/ภาษี 1,700 ลบ.)</li>
+              <li>รายได้สปอนเซอร์ลดลง <span class="highlight-num">45%</span> (จาก 195 เหลือ 107 ลบ.) และรายได้ค่าบัตรลดลง <span class="highlight-num">36%</span></li>
+              <li>กกท. ยังมีค่าลิขสิทธิ์ค้างจ่าย <span class="highlight-num">159 ล้านบาท</span> และกองทุนพัฒนาการกีฬาแห่งชาติ ปี 2568 มีรายจ่ายสูงกว่ารายรับ <span class="highlight-num">1,290 ล้านบาท</span></li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h4>ความเสี่ยงและข้อสังเกตเรื่องหลักประกันเขากระโดง</h4>
+            <ul>
+              <li>แผนบริหารความเสี่ยงถูกสั่งทำวันที่ 1 พ.ย. 2568 (หลัง กกท. เจรจาจบ 31 ต.ค. และก่อน ครม. อนุมัติ 4 พ.ย. เพียง 3 วัน) มีความยาวเพียง <span class="highlight-num">2 หน้า</span></li>
+              <li>ไม่ระบุความเสี่ยงด้านอัตราแลกเปลี่ยน และไม่ครอบคลุมความเสี่ยงจากคดีพิพาทที่ดินเขากระโดงซึ่งเป็นที่ตั้งสนามแข่งขัน</li>
+              <li>ถูกตั้งข้อสังเกตว่าเป็นการใช้สัญญาระดับชาติเป็นหลักประกันไม่ให้รัฐรื้อถอนหรือเพิกถอนที่ดินพิพาทในอนาคต</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Chronological Timeline Table -->
+    <h2 class="section-title">&#128197; ไทม์ไลน์เหตุการณ์สำคัญ (พ.ศ. 2554 – 2569)</h2>
+    <section class="table-card">
+      <table id="timelineTable">
+        <thead>
+          <tr>
+            <th style="width: 160px;">ช่วงเวลา / วันที่</th>
+            <th style="width: 180px;">หมวดหมู่</th>
+            <th>เหตุการณ์สำคัญและข้อเท็จจริงจากการอภิปราย</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="searchable-item" data-category="land">
+            <td><strong>พ.ศ. 2554</strong></td>
+            <td><span class="topic-tag tag-land">ที่ดินเขากระโดง</span></td>
+            <td>ป.ป.ช. มีมติว่าโฉนดเลขที่ 8564 (นางกรุณา ชิดชอบ) และโฉนดเลขที่ 3466 (นายชัย ชิดชอบ) ออกโดยมิชอบทับที่ดินการรถไฟแห่งประเทศไทย (รฟท.)</td>
+          </tr>
+          <tr class="searchable-item" data-category="duty">
+            <td><strong>1 ต.ค. 2568</strong></td>
+            <td><span class="topic-tag tag-duty">ดิวตี้ฟรี &amp; PSC</span></td>
+            <td>วันที่มีผลย้อนหลังในการลดค่าตอบแทนขั้นต่ำให้คิงเพาเวอร์ และเป็นวันเดียวกับที่ ทอท. ยื่นขอปรับขึ้นค่าบริการผู้โดยสารขาออก (PSC)</td>
+          </tr>
+          <tr class="searchable-item" data-category="land">
+            <td><strong>10 ต.ค. 2568</strong></td>
+            <td><span class="topic-tag tag-land">ที่ดินเขากระโดง</span></td>
+            <td>การรถไฟแห่งประเทศไทย (รฟท.) ยื่นฟ้องขับไล่ เพิกถอนโฉนด และเรียกค่าเสียหายในพื้นที่พิพาทเขากระโดง</td>
+          </tr>
+          <tr class="searchable-item" data-category="motogp">
+            <td><strong>31 ต.ค. – 4 พ.ย. 2568</strong></td>
+            <td><span class="topic-tag tag-motogp">งบประมาณ MotoGP</span></td>
+            <td>31 ต.ค. กกท. เจรจาสัญญาจบ -> 1 พ.ย. สั่งทำแผนบริหารความเสี่ยง 2 หน้า -> 4 พ.ย. ครม. อนุมัติงบเกือบ 4,000 ล้านบาท (ภายใน 58 วันหลังรับตำแหน่งนายกฯ)</td>
+          </tr>
+          <tr class="searchable-item" data-category="duty">
+            <td><strong>พ.ย. 2568</strong></td>
+            <td><span class="topic-tag tag-duty">ดิวตี้ฟรี &amp; PSC</span></td>
+            <td>ป.ป.ช. ส่งหนังสือเตือนคณะรัฐมนตรี (ครม.) เกี่ยวกับการแก้ไขสัญญาสัมปทานดิวตี้ฟรีของ ทอท.</td>
+          </tr>
+          <tr class="searchable-item" data-category="duty">
+            <td><strong>2–3 ธ.ค. 2568</strong></td>
+            <td><span class="topic-tag tag-duty">ดิวตี้ฟรี &amp; PSC</span></td>
+            <td>2 ธ.ค. ครม. รับทราบโดยไม่สั่งชะลอ บ่ายวันเดียวกันบอร์ด ทอท. อนุมัติแก้สัญญา (10 วันก่อนยุบสภา) และ 3 ธ.ค. กบร. เห็นชอบขึ้นค่า PSC เป็น 1,120 บาท</td>
+          </tr>
+          <tr class="searchable-item" data-category="duty">
+            <td><strong>9 ก.พ. – 10 มิ.ย. 2569</strong></td>
+            <td><span class="topic-tag tag-duty">ดิวตี้ฟรี &amp; PSC</span></td>
+            <td>9 ก.พ. รมว.คมนาคม ลงนามอนุมัติขึ้น PSC หลังวันเลือกตั้ง 1 วัน -> 31 มี.ค. ลงนามแก้สัญญา -> 10 มิ.ย. รายงานผลศึกษาเข้า ครม. (ล่าช้ากว่ากำหนด 30 วัน เป็นกว่า 6 เดือน)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterTabs = document.querySelectorAll('.tab-btn');
+    const searchableItems = document.querySelectorAll('.searchable-item');
+    const kpiCards = document.querySelectorAll('.kpi-card');
+    const chartCards = document.querySelectorAll('.chart-card');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentFilter = 'all';
+
+    // Store original HTML for safe keyword highlighting
+    searchableItems.forEach(item => {
+      item.dataset.originalHtml = item.innerHTML;
+    });
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+    }
+
+    function highlightText(element, query) {
+      if (!query) {
+        element.innerHTML = element.dataset.originalHtml;
+        return;
+      }
+      const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = element.dataset.originalHtml;
+
+      function walk(node) {
+        if (node.nodeType === 3) {
+          const text = node.nodeValue;
+          if (regex.test(text)) {
+            const span = document.createElement('span');
+            span.innerHTML = text.replace(regex, '<mark>$1</mark>');
+            node.parentNode.replaceChild(span, node);
+          }
+        } else if (node.nodeType === 1 && node.nodeName !== 'SCRIPT' && node.nodeName !== 'STYLE') {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      }
+      walk(tempDiv);
+      element.innerHTML = tempDiv.innerHTML;
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim();
+      const lowerQuery = query.toLowerCase();
+      let visibleCount = 0;
+
+      // Filter KPI cards & Charts by category
+      kpiCards.forEach(card => {
+        const matchCat = currentFilter === 'all' || card.dataset.category === currentFilter;
+        card.style.display = matchCat ? '' : 'none';
+      });
+
+      chartCards.forEach(card => {
+        const matchCat = currentFilter === 'all' || card.dataset.category === currentFilter;
+        card.style.display = matchCat ? '' : 'none';
+      });
+
+      // Filter Topic Cards & Timeline Rows by category + keyword
+      searchableItems.forEach(item => {
+        const matchCat = currentFilter === 'all' || item.dataset.category === currentFilter;
+        const plainText = item.textContent.toLowerCase();
+        const matchQuery = !lowerQuery || plainText.includes(lowerQuery);
+
+        if (matchCat && matchQuery) {
+          item.style.display = '';
+          highlightText(item, query);
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+          item.innerHTML = item.dataset.originalHtml;
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    filterTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>
